@@ -258,9 +258,15 @@ body.no-scroll { overflow: hidden; }
 .pub-cite .venue a:hover { color: var(--accent); border-color: var(--accent); }
 .copy-btn { flex: none; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; padding: 7px 11px; border: 1px solid var(--hair); border-radius: 2px; background: var(--bg); color: var(--muted); cursor: pointer; }
 .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+/* Older entries behind a native <details> toggle; printed in full */
+.more > summary { display: inline-block; margin-top: 16px; font-family: var(--mono); font-size: 12px; color: var(--accent); cursor: pointer; list-style: none; }
+.more > summary::-webkit-details-marker { display: none; }
+.more > summary::before { content: '+ '; }
+.more[open] > summary::before { content: '− '; }
+.more > summary:hover { color: var(--ink); }
+.more:not([open]) .more-hide, .more[open] .more-show { display: none; }
+@media print { .more::details-content { content-visibility: visible; } }
 .pubs-note { font-size: 13px; color: var(--muted); margin: 20px 0 0; }
-.orcid-link { display: inline-block; margin-top: 16px; font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-.orcid-link:hover { color: var(--accent); }
 
 .sidebar { align-self: stretch; display: flex; flex-direction: column; gap: 20px; }
 .sidebar-sticky { position: sticky; top: 32px; display: flex; flex-direction: column; gap: 20px; }
